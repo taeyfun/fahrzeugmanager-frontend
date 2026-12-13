@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import Fahrzeugliste from '@/components/Fahrzeugliste.vue'
+import { fahrzeugAnzahl } from '@/composables/fahrzeugAnzahl'
 
 interface FahrzeugKennzahlen {
   einkaufspreis: number
@@ -12,6 +13,7 @@ const fahrzeuge = ref<FahrzeugKennzahlen[]>([])
 
 function onGeladen(liste: FahrzeugKennzahlen[]) {
   fahrzeuge.value = liste
+  fahrzeugAnzahl.value = liste.length
 }
 
 const zahl = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 })
